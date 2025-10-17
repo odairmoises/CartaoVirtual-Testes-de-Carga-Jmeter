@@ -1,0 +1,69 @@
+$ts  = Get-Date -f ddMMyyyy_HHmmss
+$jtl = "C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\results\results_$ts.jtl"
+$out = "C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\results\Cartão_Virtual_Relatório_Testes_Carga$ts"
+$log = "C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\results\run_$ts.log"
+
+& 'C:\apache-jmeter-5.6.3\bin\jmeter.bat' -n `
+  -t 'C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\VersaoOficial_CartaoVirtual_E2E_Full.jmx' `
+  -q 'C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\jmeter-response-details.properties' `
+  -Jrps=100 -Jrpm=6000 -Jtg_threads=60 -Jtg_start=10 -Jhold_sec=86400 -Jcsv='C:\Git\Desempenho\Jmeter\usuarios.csv' `
+  -l $jtl -j $log -e -o $out -f
+
+start "$out\index.html"
+
+#_________________________________
+
+Para 90/80/70/60 rps, troque só -Jrps=90|80|70|60.
+Se seu RT médio for maior, suba -Jtg_threads para 80–100.
+
+******************************************************
+
+#################### PARA RODAR COM A GUI
+
+& 'C:\apache-jmeter-5.6.3\bin\jmeter.bat' `
+  -t 'C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\VersaoOficial_CartaoVirtual_E2E_Full.jmx' `
+  -Jrps=60 `
+  -Jcsv='C:\Git\Desempenho\Jmeter\usuarios.csv' `
+  -JresultsFile='C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\results\results_gui_latest.jtl' `
+  -q 'C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\jmeter-response-details.properties'
+
+
+|    RPS | RPM (×60) | RPH (×3600) |
+| -----: | --------: | ----------: |
+|     60 |     3.600 |     216.000 |
+|     70 |     4.200 |     252.000 |
+|     80 |     4.800 |     288.000 |
+|     90 |     5.400 |     324.000 |
+|    100 |     6.000 |     360.000 |
+| **50** | **3.000** | **180.000** |
+
+
+Exemplos rápidos
+# NON-GUI
+& 'C:\apache-jmeter-5.6.3\bin\jmeter.bat' -n -t '...\VersaoOficial_CartaoVirtual_E2E_Full.jmx' -Jrps=60 ...
+
+# GUI
+& 'C:\apache-jmeter-5.6.3\bin\jmeter.bat' -t '...\VersaoOficial_CartaoVirtual_E2E_Full.jmx' -Jrps=60 ...
+
+
+################# GERAR RELATORIO DEPOIS DE RODAR NA GUI #################
+# ajuste só os caminhos
+$JM  = 'C:\apache-jmeter-5.6.3\bin\jmeter.bat'
+$JTL = 'C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\results\results_gui_latest.jtl'
+
+$ts  = Get-Date -f yyyyMMdd_HHmmss
+$OUT = "C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER\results\report_gui_$ts"
+
+& $JM -g $JTL -o $OUT -f
+start "$OUT\index.html"
+
+
+##### SE NAO LEMBRO O NOME DE ONDE ESTA A MASSA DE DADOS JTL ###
+
+$JM   = 'C:\apache-jmeter-5.6.3\bin\jmeter.bat'
+$PROJ = 'C:\Users\odair.oliveira\OneDrive - Volaris Group\Documentos\01.1_automacao_testes_carga\Testes Carga Final ABTSERVER'
+$last = Get-ChildItem (Join-Path $PROJ 'results') -Filter 'results_gui_*.jtl' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$OUT  = Join-Path $PROJ ("results\report_gui_{0}" -f (Get-Date -f yyyyMMdd_HHmmss))
+
+& $JM -g $last.FullName -o $OUT -f
+start (Join-Path $OUT 'index.html')

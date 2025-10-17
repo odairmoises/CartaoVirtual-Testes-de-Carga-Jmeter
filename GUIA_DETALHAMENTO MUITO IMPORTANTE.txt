@@ -1,0 +1,86 @@
+Ótima pergunta!
+No jp@gc – Ultimate Thread Group (UTG), a seção Thread Schedule define como os usuários virtuais (threads) entram, permanecem e saem do teste. Ele não define RPS; ele define concorrência ao longo do tempo. Quem dita a taxa (RPS/RPM) no seu plano é o Constant Throughput Timer (CTT).
+
+O que cada campo faz (por linha/estágio)
+
+Cada linha é um “bloco” de carga. Várias linhas somam entre si.
+
+Start Threads Count: quantas threads este estágio vai subir.
+
+Initial Delay, sec: em quantos segundos após o start do teste este estágio começa.
+
+Startup Time, sec: o tempo para ramp-up dessas threads (sobe gradualmente).
+
+Hold Load For, sec: quanto tempo manter essas threads ativas.
+
+Shutdown Time, sec: o tempo de ramp-down (descida) quando o hold termina.
+
+Exemplo clássico (carga contínua)
+
+Uma linha:
+
+Start Threads = 60
+Initial Delay = 0
+Startup Time  = 10
+Hold Load For = 86400      (24h)
+Shutdown Time = 10
+
+
+→ Sobe de 0→60 threads em 10s, segura por 24h, desce em 10s.
+
+Exemplo “escada” (acréscimos graduais)
+
+Três linhas:
+
+(1) 20 | delay 0  | startup 10 | hold 1800 | shutdown 10
+(2) 20 | delay 60 | startup 10 | hold 1740 | shutdown 10
+(3) 20 | delay 120| startup 10 | hold 1680 | shutdown 10
+
+
+→ Aos 0s sobe 20; aos 60s soma +20; aos 120s soma +20 (total 60). Holds ajustados pra acabar juntos.
+
+Como o UTG conversa com o CTT (RPS)
+
+UTG = “quantas pessoas ativas” (concorrência).
+
+CTT = “quantas requisições por tempo” (pacing).
+No seu plano, o CTT usa:
+
+${__groovy((props.get('rps') ?: vars.get('rps') ?: '100') as int * 60)}
+
+
+→ Você controla a taxa com -Jrps=60|70|80|90|100.
+
+Regra prática para dimensionar threads
+
+Para atingir a taxa desejada, garanta threads suficientes:
+
+threads ≈ RPS × (RT_médio em segundos) × 1,2
+
+
+Ex.: RT ≈ 0,8s e alvo 100 RPS → 100 × 0,8 × 1,2 ≈ 96 threads (comece com 80–100).
+
+Se o Throughput ficar abaixo do alvo, aumente Start Threads no UTG (ou reduza tempos “think time”/delays).
+
+Dicas rápidas (para bater 60/70/80/90/100 RPS)
+
+CTT: “All active threads” e um único CTT efetivo naquele escopo.
+
+UTG: uma linha com threads suficientes (ex.: 60 para RPS baixos, 80–100 para 100 RPS dependendo do RT).
+
+Timers de think time (Uniform/Constant) tendem a derrubar o RPS; desabilite durante carga.
+
+CSV Data Set: ajuste Recycle on EOF conforme a duração (para carga longa com pouca massa, Recycle=true).
+
+Listeners pesados (View Results Tree) só por janelas curtas; use Aggregate/Summary para acompanhar.
+
+Parametrização (facilita na GUI e no CLI)
+
+Se quiser deixar “plugável” também na GUI:
+
+Em UTG, use: Start Threads = ${__P(tg_threads,60)}, Startup = ${__P(tg_start,10)}, Hold = ${__P(hold_sec,86400)}
+
+No CTT já está por rps (perfeito).
+Na GUI, abra com -Jrps=60 -Jtg_threads=80 ... ou ajuste em User Defined Variables.
+
+Resumo: UTG controla concorrência e cronograma (rampa/hold/descida). CTT controla a taxa (RPS/RPM). Ajuste -Jrps para a taxa e Start Threads no UTG para dar “capacidade” de sustentar essa taxa dado o seu tempo de resposta.

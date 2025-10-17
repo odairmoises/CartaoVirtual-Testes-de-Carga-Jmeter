@@ -1,0 +1,1801 @@
+<?xml version='1.0' encoding='utf-8'?>
+<jmeterTestPlan version="1.2" properties="5.0" jmeter="5.6.3">
+  <hashTree>
+    <TestPlan guiclass="TestPlanGui" testclass="TestPlan" testname="Fluxo Cartao Virtual - CSV">
+      <stringProp name="TestPlan.comments">1 linha do CSV = 1 jornada (Auth → CadastroUsuario → CadastrarCartaoVirtual → ConsultaCartaoVirtualMobile → VendaCartaoVirtual). Correlação: usuarioId (02→03/05), cartaoId (03→04/05), customerId=UUID_R(03→04), areaId (04→05).</stringProp>
+      <elementProp name="TestPlan.user_defined_variables" elementType="Arguments" guiclass="ArgumentsPanel" testclass="Arguments" testname="Variaveis Globais">
+        <collectionProp name="Arguments.arguments">
+          <elementProp name="base_protocol" elementType="Argument">
+            <stringProp name="Argument.name">base_protocol</stringProp>
+            <stringProp name="Argument.value">https</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="base_domain" elementType="Argument">
+            <stringProp name="Argument.name">base_domain</stringProp>
+            <stringProp name="Argument.value">teste.empresa1.com.br</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="base_port" elementType="Argument">
+            <stringProp name="Argument.name">base_port</stringProp>
+            <stringProp name="Argument.value">3030</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="path_auth" elementType="Argument">
+            <stringProp name="Argument.name">path_auth</stringProp>
+            <stringProp name="Argument.value">/abt/api/authenticate</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="path_usuario" elementType="Argument">
+            <stringProp name="Argument.name">path_usuario</stringProp>
+            <stringProp name="Argument.value">/server-sigom/rest/usuario</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="path_card_create" elementType="Argument">
+            <stringProp name="Argument.name">path_card_create</stringProp>
+            <stringProp name="Argument.value">/abt/api/card/virtual</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="path_card_mobile" elementType="Argument">
+            <stringProp name="Argument.name">path_card_mobile</stringProp>
+            <stringProp name="Argument.value">/abt/api/card/virtual/mobile</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="path_card_sale" elementType="Argument">
+            <stringProp name="Argument.name">path_card_sale</stringProp>
+            <stringProp name="Argument.value">/abt/api/card/virtual/sale</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="apiKey" elementType="Argument">
+            <stringProp name="Argument.name">apiKey</stringProp>
+            <stringProp name="Argument.value">3a1fdb0468d9f3ff3f97f42bd2f2a7b560b914a6bed0bfa36cbfb19046c30425</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="username" elementType="Argument">
+            <stringProp name="Argument.name">username</stringProp>
+            <stringProp name="Argument.value">liber_mobile</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="tipo_cartao_id" elementType="Argument">
+            <stringProp name="Argument.name">tipo_cartao_id</stringProp>
+            <stringProp name="Argument.value">12</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="tipo_venda_cartao_id" elementType="Argument">
+            <stringProp name="Argument.name">tipo_venda_cartao_id</stringProp>
+            <stringProp name="Argument.value">12</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="VALOR_VENDA" elementType="Argument">
+            <stringProp name="Argument.name">VALOR_VENDA</stringProp>
+            <stringProp name="Argument.value">1.11</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="TIPO_VENDA" elementType="Argument">
+            <stringProp name="Argument.name">TIPO_VENDA</stringProp>
+            <stringProp name="Argument.value">1</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="TOKEN_RECARGAWEB" elementType="Argument">
+            <stringProp name="Argument.name">TOKEN_RECARGAWEB</stringProp>
+            <stringProp name="Argument.value">bGliZXJfbW9iaWxlIExpYmVyMTIzbW9iaUA=</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cad_domain" elementType="Argument">
+            <stringProp name="Argument.name">cad_domain</stringProp>
+            <stringProp name="Argument.value">201.48.152.98</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="cad_port" elementType="Argument">
+            <stringProp name="Argument.name">cad_port</stringProp>
+            <stringProp name="Argument.value">8950</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="resultsFile" elementType="Argument">
+            <stringProp name="Argument.name">resultsFile</stringProp>
+            <stringProp name="Argument.value">${__P(resultsFile,results/jmeter_results.csv)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+          <elementProp name="reportDir" elementType="Argument">
+            <stringProp name="Argument.name">reportDir</stringProp>
+            <stringProp name="Argument.value">${__P(reportDir,results/report)}</stringProp>
+            <stringProp name="Argument.metadata">=</stringProp>
+          </elementProp>
+        </collectionProp>
+      </elementProp>
+      <boolProp name="TestPlan.functional_mode">false</boolProp>
+      <boolProp name="TestPlan.serialize_threadgroups">false</boolProp>
+    </TestPlan>
+    <hashTree>
+      <ConstantThroughputTimer guiclass="TestBeanGUI" testclass="ConstantThroughputTimer" testname="CTT - Target RPS (via ${rpm})">
+        <doubleProp>
+          <name />
+          <value>0.0</value>
+          <savedValue>0.0</savedValue>
+        </doubleProp>
+        <intProp name="ConstantThroughputTimer.calcMode">1</intProp>
+        <stringProp name="throughput">${__groovy((props.get('rps') ?: vars.get('rps') ?: '100') as int * 60)} </stringProp>
+        <intProp name="calcMode">1</intProp>
+      </ConstantThroughputTimer>
+      <hashTree />
+      <ConfigTestElement guiclass="HttpDefaultsGui" testclass="ConfigTestElement" testname="HTTP Request Defaults">
+        <stringProp name="HTTPSampler.domain">${base_domain}</stringProp>
+        <stringProp name="HTTPSampler.port">${base_port}</stringProp>
+        <stringProp name="HTTPSampler.protocol">${base_protocol}</stringProp>
+        <elementProp name="HTTPsampler.Arguments" elementType="Arguments" guiclass="HTTPArgumentsPanel" testclass="Arguments" testname="User Defined Variables">
+          <collectionProp name="Arguments.arguments" />
+        </elementProp>
+        <stringProp name="HTTPSampler.implementation">HttpClient4</stringProp>
+      </ConfigTestElement>
+      <hashTree />
+      <kg.apc.jmeter.threads.UltimateThreadGroup guiclass="kg.apc.jmeter.threads.UltimateThreadGroupGui" testclass="kg.apc.jmeter.threads.UltimateThreadGroup" testname="jp@gc - Ultimate Thread Group">
+        <collectionProp name="ultimatethreadgroupdata">
+          <collectionProp name="535937410">
+            <stringProp name="1722">60</stringProp>
+            <stringProp name="0">0</stringProp>
+            <stringProp name="1567">10</stringProp>
+            <stringProp name="-1759635298">${__P(hold_sec,86400)}</stringProp>
+            <stringProp name="1567">10</stringProp>
+          </collectionProp>
+        </collectionProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <intProp name="LoopController.loops">-1</intProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+      </kg.apc.jmeter.threads.UltimateThreadGroup>
+      <hashTree>
+        <CSVDataSet guiclass="TestBeanGUI" testclass="CSVDataSet" testname="CSV Data Set - Usuarios" enabled="true">
+          <stringProp name="filename">${__P(csv,C:/Git/Desempenho/Jmeter/usuarios.csv)}</stringProp>
+          <stringProp name="fileEncoding">UTF-8</stringProp>
+          <stringProp name="variableNames" />
+          <stringProp name="delimiter">;</stringProp>
+          <boolProp name="ignoreFirstLine">true</boolProp>
+          <boolProp name="quotedData">false</boolProp>
+          <boolProp name="recycle">false</boolProp>
+          <boolProp name="stopThread">true</boolProp>
+          <stringProp name="shareMode">shareMode.all</stringProp>
+        </CSVDataSet>
+        <hashTree />
+        <TransactionController guiclass="TransactionControllerGui" testclass="TransactionController" testname="TX - Jornada do Usuario" enabled="true">
+          <boolProp name="TransactionController.parent">true</boolProp>
+          <boolProp name="TransactionController.includeTimers">false</boolProp>
+        </TransactionController>
+        <hashTree>
+          <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="01 - Auth" enabled="true" />
+          <hashTree>
+            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Headers - AUTH" enabled="true">
+              <collectionProp name="HeaderManager.headers">
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Content-Type</stringProp>
+                  <stringProp name="Header.value">application/json</stringProp>
+                </elementProp>
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">apiKey</stringProp>
+                  <stringProp name="Header.value">${apiKey}</stringProp>
+                </elementProp>
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">username</stringProp>
+                  <stringProp name="Header.value">${username}</stringProp>
+                </elementProp>
+              </collectionProp>
+            </HeaderManager>
+            <hashTree />
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="01.1 - AbtServer - GerarToken" enabled="true">
+              <stringProp name="HTTPSampler.path">${path_auth}</stringProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
+              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                <collectionProp name="Arguments.arguments">
+                  <elementProp name="" elementType="HTTPArgument">
+                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                    <stringProp name="Argument.value">{}</stringProp>
+                    <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Extract Token (candidatos JSON)" enabled="true">
+                <stringProp name="JSONPostProcessor.referenceNames">TK1;TK2;TK3;TK4;TK5</stringProp>
+                <stringProp name="JSONPostProcessor.jsonPathExprs">$.access_token;$.token;$.data.token;$.jwt;$.result.token</stringProp>
+                <stringProp name="JSONPostProcessor.match_numbers">1;1;1;1;1</stringProp>
+                <stringProp name="JSONPostProcessor.defaultValues">__null__;__null__;__null__;__null__;__null__</stringProp>
+              </JSONPostProcessor>
+              <hashTree />
+              <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Resolve TOKEN" enabled="true">
+                <stringProp name="scriptLanguage">groovy</stringProp>
+                <stringProp name="cacheKey">true</stringProp>
+                <stringProp name="script">
+def cands = [vars.get('TK1'), vars.get('TK2'), vars.get('TK3'), vars.get('TK4'), vars.get('TK5')].findAll{ it &amp;&amp; it != '__null__' &amp;&amp; it.trim() }
+def token = cands ? cands[0] : null
+if (!token) {
+  def hdrs = prev.getResponseHeaders() ?: ''
+  def m1 = (hdrs =~ /Authorization:\s*Bearer\s+([A-Za-z0-9\-\._~\+\/]+=*)/)
+  def m2 = (hdrs =~ /X-Auth-Token:\s*([A-Za-z0-9\-\._~\+\/]+=*)/)
+  if (m1.find()) token = m1.group(1) else if (m2.find()) token = m2.group(1)
+}
+if (!token) { log.warn('TOKEN nao encontrado. Ajuste JSONPaths conforme o response real.') } else { vars.put('TOKEN', token) }
+</stringProp>
+                <stringProp name="parameters" />
+                <stringProp name="filename" />
+              </JSR223PostProcessor>
+              <hashTree />
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Assert HTTP 2xx (Auth)" enabled="true">
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="49015874">2\d\d</stringProp>
+                </collectionProp>
+                <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                <intProp name="Assertion.test_type">2</intProp>
+                <stringProp name="Assertion.custom_message" />
+                <boolProp name="Assertion.assume_success">false</boolProp>
+              </ResponseAssertion>
+              <hashTree />
+            </hashTree>
+          </hashTree>
+          <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="02 - CadastroUsuario" enabled="true" />
+          <hashTree>
+            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Headers - CadastrarUsuario" enabled="true">
+              <collectionProp name="HeaderManager.headers">
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Content-Type</stringProp>
+                  <stringProp name="Header.value">application/json</stringProp>
+                </elementProp>
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Auth-Token</stringProp>
+                  <stringProp name="Header.value">${TOKEN_RECARGAWEB}</stringProp>
+                </elementProp>
+              </collectionProp>
+            </HeaderManager>
+            <hashTree />
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="02.1 - RecargaWeb - CadastrarUsuario" enabled="true">
+              <stringProp name="HTTPSampler.domain">${cad_domain}</stringProp>
+              <stringProp name="HTTPSampler.port">${cad_port}</stringProp>
+              <stringProp name="HTTPSampler.protocol">${base_protocol}</stringProp>
+              <stringProp name="HTTPSampler.path">${path_usuario}</stringProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
+              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                <collectionProp name="Arguments.arguments">
+                  <elementProp name="" elementType="HTTPArgument">
+                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                    <stringProp name="Argument.value">{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "matricula": "${MATRICULA}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "nome": "${NOME}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "abreviaturaNome": "${NOME_ABREVIADO}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "dataNascimento": "${DATA_NASC}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "categoria": ${CATEGORIA},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "entidadeId": 100,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "cpf": "${CPF}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "rg": "${RG}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "endereco": "${ENDERECO}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "numeroEndereco": "${NUMERO_ENDERECO}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "complementoEndereco": "${COMPLEMENTO}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "bairro": "${BAIRRO}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "cidade": "${CIDADE}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "cep": "${CEP}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "uf": "${UF}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "nomeMae": "${NOME_MAE}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "integraBU": ${INTEGRA_BU},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "email": "${EMAIL}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "telefone": "${CELULAR}"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}</stringProp>
+                    <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Extract usuarioId/codigo/mensagem" enabled="true">
+                <stringProp name="JSONPostProcessor.referenceNames">USUARIO_ID;CODIGO;MENSAGEM</stringProp>
+                <stringProp name="JSONPostProcessor.jsonPathExprs">$.usuarioId;$.codigo;$.mensagem</stringProp>
+                <stringProp name="JSONPostProcessor.match_numbers">1;1;1</stringProp>
+                <stringProp name="JSONPostProcessor.defaultValues">__null__;__null__;__null__</stringProp>
+              </JSONPostProcessor>
+              <hashTree />
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Assert HTTP 2xx (CadastrarUsuario)" enabled="true">
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="49015874">2\d\d</stringProp>
+                </collectionProp>
+                <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                <intProp name="Assertion.test_type">2</intProp>
+                <stringProp name="Assertion.custom_message" />
+                <boolProp name="Assertion.assume_success">false</boolProp>
+              </ResponseAssertion>
+              <hashTree />
+              <BeanShellPostProcessor guiclass="TestBeanGUI" testclass="BeanShellPostProcessor" testname="grava_csv_usuarioId" enabled="true">
+                <stringProp name="filename" />
+                <stringProp name="parameters" />
+                <boolProp name="resetInterpreter">false</boolProp>
+                <stringProp name="script">import java.io.*;
+import org.apache.jmeter.services.FileServer;
+
+// --- Lê variáveis do JMeter ---
+String usuarioId = vars.get("USUARIO_ID");
+String mensagem  = vars.get("MENSAGEM");
+
+// Garante valores não nulos
+if (usuarioId == null) usuarioId = "";
+if (mensagem  == null) mensagem  = "";
+
+// Opcional: “limpeza” básica para CSV (troca quebras de linha e ; )
+mensagem  = mensagem.replace("\r"," ").replace("\n"," ").replace(";", ",");
+usuarioId = usuarioId.replace("\r"," ").replace("\n"," ").replace(";", ",");
+
+// Caminho do CSV: usa ${OUTPUT_CSV} se existir; senão, cria no diretório do teste
+String filePath = vars.get("USUARIOS_CADASTRADOS");
+if (filePath == null || filePath.trim().length() == 0) {
+    filePath = FileServer.getFileServer().getBaseDir() + File.separator + "usuarios_cadastrados.csv";
+}
+
+// Escrita thread-safe (lock por nome de arquivo)
+synchronized(filePath.intern()) {
+    File file = new File(filePath);
+    boolean criarCabecalho = !file.exists() || file.length() == 0;
+
+    // Cria pastas se não existirem
+    File parent = file.getParentFile();
+    if (parent != null &amp;&amp; !parent.exists()) {
+        parent.mkdirs();
+    }
+
+    BufferedWriter bw = null;
+    try {
+        bw = new BufferedWriter(new FileWriter(file, true)); // append
+
+        // Cabeçalho (apenas na primeira escrita)
+        if (criarCabecalho) {
+            bw.write("USUARIO_ID;MENSAGEM");
+            bw.newLine();
+        }
+
+        // Linha de dados
+        bw.write(usuarioId + ";" + mensagem);
+        bw.newLine();
+    } catch (Exception e) {
+        log.error("Erro ao gravar CSV: " + e);
+    } finally {
+        if (bw != null) try { bw.close(); } catch (Exception ex) {}
+    }
+}
+
+log.info("CSV atualizado em: " + filePath + " | USUARIO_ID=" + usuarioId + " ; MENSAGEM=" + mensagem);
+</stringProp>
+              </BeanShellPostProcessor>
+              <hashTree />
+            </hashTree>
+          </hashTree>
+          <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="03 - CadastrarCartaoVirtual" enabled="true" />
+          <hashTree>
+            <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Init Variaveis CartaoVirtual" enabled="true">
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <boolProp name="resetInterpreter">false</boolProp>
+              <stringProp name="script">def rnd = new java.util.Random()
+
+// gera IMEI novo a cada iteração
+vars.put('IMEI14', String.format('%014d', Math.abs(rnd.nextLong() % 100000000000000L)))
+
+// gera UUID novo a cada iteração (e visível para o passo 03)
+def newUuid = java.util.UUID.randomUUID().toString()
+vars.put('UUIDV4', newUuid)
+
+log.info("InitVariaveis: IMEI14=" + vars.get('IMEI14') + " | UUIDV4=" + vars.get('UUIDV4'))
+</stringProp>
+              <stringProp name="parameters">               </stringProp>
+              <stringProp name="filename" />
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223Sampler>
+            <hashTree />
+            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Headers - CadastrarCartaoVirtual" enabled="true">
+              <collectionProp name="HeaderManager.headers">
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Content-Type</stringProp>
+                  <stringProp name="Header.value">application/json</stringProp>
+                </elementProp>
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Authorization</stringProp>
+                  <stringProp name="Header.value">JWT ${TOKEN}</stringProp>
+                </elementProp>
+              </collectionProp>
+            </HeaderManager>
+            <hashTree />
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="03.1 - AbtServer - CadastrarCartaoVirtual" enabled="true">
+              <stringProp name="HTTPSampler.path">${path_card_create}</stringProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
+              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                <collectionProp name="Arguments.arguments">
+                  <elementProp name="" elementType="HTTPArgument">
+                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                    <stringProp name="Argument.value">{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "usuarioSistemaId": 1000001596,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "usuarioId": ${USUARIO_ID},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "entidadeId": 100,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "tipoCartaoId": 12,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "imei": "${__RandomString(15,0123456789)}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "uuid": "${UUIDV4}"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</stringProp>
+                    <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Cache raw response 03" enabled="true">
+                <stringProp name="scriptLanguage">groovy</stringProp>
+                <stringProp name="cacheKey">true</stringProp>
+                <stringProp name="script">
+vars.put('RESP_03_JSON', prev.getResponseDataAsString() ?: '')
+</stringProp>
+                <stringProp name="parameters" />
+                <stringProp name="filename" />
+              </JSR223PostProcessor>
+              <hashTree />
+              <JSONPostProcessor guiclass="JSONPostProcessorGui" testclass="JSONPostProcessor" testname="Extract 03 - cartaoId/serial/imei/uuid" enabled="true">
+                <stringProp name="JSONPostProcessor.referenceNames">CARTAO_ID;CARD_SERIAL;IMEI_R;UUID_R</stringProp>
+                <stringProp name="JSONPostProcessor.jsonPathExprs">$.cartaoId;$.cardSerialNumber;$.imei;$.uuid</stringProp>
+                <stringProp name="JSONPostProcessor.match_numbers">1;1;1;1</stringProp>
+                <stringProp name="JSONPostProcessor.defaultValues">__null__;__null__;376548026261244;__null__</stringProp>
+              </JSONPostProcessor>
+              <hashTree />
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Assert HTTP 2xx (CadastrarCartaoVirtual)" enabled="true">
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="49015874">2\d\d</stringProp>
+                </collectionProp>
+                <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                <intProp name="Assertion.test_type">2</intProp>
+                <stringProp name="Assertion.custom_message" />
+                <boolProp name="Assertion.assume_success">false</boolProp>
+              </ResponseAssertion>
+              <hashTree />
+            </hashTree>
+          </hashTree>
+          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="04 - JSR223 Sampler - ConsultaCartaoVirtualMobile (GET com body) (ANTES)" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters" />
+            <stringProp name="filename" />
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import org.apache.http.client.methods.*
+import org.apache.http.entity.StringEntity
+import org.apache.http.impl.client.HttpClients
+import org.apache.http.util.EntityUtils
+import org.apache.http.conn.ssl.NoopHostnameVerifier
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory
+import org.apache.http.ssl.SSLContextBuilder
+import org.apache.http.ssl.TrustStrategy
+import java.net.URI
+
+// ====== Monta URL ======
+def baseProtocol = vars.get("base_protocol") ?: "https"
+def baseDomain   = vars.get("base_domain") ?: "teste.empresa1.com.br"
+def basePort     = vars.get("base_port") ?: "3030"
+def path         = vars.get("path_card_mobile") ?: "/abt/api/card/virtual/mobile"
+def url = "${baseProtocol}://${baseDomain}:${basePort}${path}"
+
+// ====== Monta corpo JSON ======
+def customerId = vars.get("CUSTOMER_ID") ?: vars.get("UUID_R") ?: ""
+def cartaoId = vars.get("CARTAO_ID") ?: ""
+def usuarioSistemaId = "1000001596"
+
+def body = """{
+  "customerId": "${customerId}",
+  "cartaoId": ${cartaoId},
+  "usuarioSistemaId": ${usuarioSistemaId}
+}"""
+
+// ====== Classe auxiliar para GET com body ======
+class HttpGetWithEntity extends HttpEntityEnclosingRequestBase {
+    @Override String getMethod() { "GET" }
+    HttpGetWithEntity(String uri) { setURI(URI.create(uri)) }
+}
+
+// ====== Ignora SSL (para ambientes de teste) ======
+def sslContext = new SSLContextBuilder()
+        .loadTrustMaterial(null, { chain, authType -&gt; true } as TrustStrategy)
+        .build()
+def csf = new SSLConnectionSocketFactory(sslContext, NoopHostnameVerifier.INSTANCE)
+def client = HttpClients.custom().setSSLSocketFactory(csf).build()
+
+// ====== Cria requisição GET com body ======
+def request = new HttpGetWithEntity(url)
+request.setHeader("Content-Type", "application/json")
+request.setHeader("Authorization", "JWT " + vars.get("TOKEN"))
+request.setHeader("apiKey", vars.get("apiKey"))
+request.setHeader("username", vars.get("username"))
+request.setEntity(new StringEntity(body, "UTF-8"))
+
+// ====== Executa ======
+log.info("&gt;&gt; [ConsultaCartaoVirtualMobile/ANTES] URL:  " + url)
+log.info("&gt;&gt; [ConsultaCartaoVirtualMobile/ANTES] BODY: " + body)
+
+def response = null
+def statusCode = 0
+def responseBody = ""
+def responseMessage = ""
+
+try {
+    SampleResult.sampleStart()
+    response = client.execute(request)
+    statusCode = response.getStatusLine().getStatusCode()
+    responseMessage = response.getStatusLine().getReasonPhrase()
+    responseBody = response.getEntity() ? EntityUtils.toString(response.getEntity(), "UTF-8") : ""
+
+    // Guarda o estado do cartao ANTES da compra
+    vars.put("ESTADO_CARTAO_ANTES_COMPRA", responseBody)
+
+    SampleResult.setResponseData(responseBody, "UTF-8")
+    SampleResult.setResponseCode(String.valueOf(statusCode))
+    SampleResult.setResponseMessage(responseMessage)
+    SampleResult.setSuccessful(statusCode &gt;= 200 &amp;&amp; statusCode &lt; 400)
+
+} catch (Exception ex) {
+    log.error("Erro na requisição GET com body (ANTES): " + ex)
+    SampleResult.setResponseData(ex.toString(), "UTF-8")
+    SampleResult.setSuccessful(false)
+    SampleResult.setResponseCode("500")
+    SampleResult.setResponseMessage(ex.getMessage())
+} finally {
+    SampleResult.sampleEnd()
+    if (response != null) response.close()
+    client.close()
+}
+
+log.info("&lt;&lt; [ConsultaCartaoVirtualMobile/ANTES] HTTP ${statusCode}: " + responseBody)
+</stringProp>
+          </JSR223Sampler>
+          <hashTree />
+          <GenericController guiclass="LogicControllerGui" testclass="GenericController" testname="05 - VendaCartaoVirtual" enabled="true" />
+          <hashTree>
+            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Headers - VendaCartaoVirtual" enabled="true">
+              <collectionProp name="HeaderManager.headers">
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Content-Type</stringProp>
+                  <stringProp name="Header.value">application/json</stringProp>
+                </elementProp>
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Authorization</stringProp>
+                  <stringProp name="Header.value">JWT ${TOKEN}</stringProp>
+                </elementProp>
+              </collectionProp>
+            </HeaderManager>
+            <hashTree />
+            <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="05.1 - AbtServer - VendaCartaoVirtual" enabled="true">
+              <stringProp name="HTTPSampler.path">${path_card_sale}</stringProp>
+              <stringProp name="HTTPSampler.method">POST</stringProp>
+              <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+              <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+                <collectionProp name="Arguments.arguments">
+                  <elementProp name="" elementType="HTTPArgument">
+                    <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                    <stringProp name="Argument.value">{
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "usuarioSistemaId": 1000001596,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "cartaoId": ${CARTAO_ID},
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "areaId": 0,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "tipoCartaoId": 12,
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "valor": "${VALOR_VENDA}",
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  "tipoVenda": 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}</stringProp>
+                    <stringProp name="Argument.metadata">=</stringProp>
+                  </elementProp>
+                </collectionProp>
+              </elementProp>
+            </HTTPSamplerProxy>
+            <hashTree>
+              <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor - Acao" enabled="true">
+                <stringProp name="scriptLanguage">groovy</stringProp>
+                <stringProp name="cacheKey">true</stringProp>
+                <stringProp name="script">
+vars.put('RESP_05_JSON', prev.getResponseDataAsString() ?: '')
+</stringProp>
+                <stringProp name="parameters" />
+                <stringProp name="filename" />
+              </JSR223PostProcessor>
+              <hashTree />
+              <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="JSR223 PostProcessor - Acao" enabled="true">
+                <stringProp name="scriptLanguage">groovy</stringProp>
+                <stringProp name="cacheKey">true</stringProp>
+                <stringProp name="script">
+vars.put('RESP_05_JSON', prev.getResponseDataAsString() ?: '')
+</stringProp>
+                <stringProp name="parameters">                 </stringProp>
+                <stringProp name="filename">                 </stringProp>
+              </JSR223PostProcessor>
+              <hashTree />
+              <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Assert HTTP 2xx (VendaCartaoVirtual)" enabled="true">
+                <collectionProp name="Asserion.test_strings">
+                  <stringProp name="49015874">2\d\d</stringProp>
+                </collectionProp>
+                <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+                <intProp name="Assertion.test_type">2</intProp>
+                <stringProp name="Assertion.custom_message" />
+                <boolProp name="Assertion.assume_success">false</boolProp>
+              </ResponseAssertion>
+              <hashTree />
+            </hashTree>
+          </hashTree>
+          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="06 - JSR223 Sampler - ConsultaCartaoVirtualMobile (GET com body) (APOS)" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters">             </stringProp>
+            <stringProp name="filename" />
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import org.apache.http.client.methods.*
+import org.apache.http.entity.StringEntity
+import org.apache.http.impl.client.HttpClients
+import org.apache.http.util.EntityUtils
+import org.apache.http.conn.ssl.NoopHostnameVerifier
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory
+import org.apache.http.ssl.SSLContextBuilder
+import org.apache.http.ssl.TrustStrategy
+import groovy.json.JsonSlurper
+import java.net.URI
+
+// ====== Monta URL ======
+def baseProtocol = vars.get("base_protocol") ?: "https"
+def baseDomain   = vars.get("base_domain")   ?: "teste.empresa1.com.br"
+def basePort     = vars.get("base_port")     ?: "3030"
+def path         = vars.get("path_card_mobile") ?: "/abt/api/card/virtual/mobile"
+def url = "${baseProtocol}://${baseDomain}:${basePort}${path}"
+
+// ====== Monta corpo JSON ======
+def customerId       = vars.get("CUSTOMER_ID") ?: vars.get("UUID_R") ?: ""
+def cartaoId         = vars.get("CARTAO_ID") ?: ""
+def usuarioSistemaId = "1000001596"
+
+def body = """{
+  "customerId": "${customerId}",
+  "cartaoId": ${cartaoId},
+  "usuarioSistemaId": ${usuarioSistemaId}
+}"""
+
+// (Se CARTAO_ID puder ser string, troque a linha acima para: "cartaoId": "${cartaoId}")
+
+// ====== Classe auxiliar para GET com body ======
+class HttpGetWithEntity extends HttpEntityEnclosingRequestBase {
+    @Override String getMethod() { "GET" }
+    HttpGetWithEntity(String uri) { setURI(URI.create(uri)) }
+}
+
+// ====== Ignora SSL (para ambientes de teste) ======
+def sslContext = new SSLContextBuilder()
+        .loadTrustMaterial(null, { chain, authType -&gt; true } as TrustStrategy)
+        .build()
+def csf    = new SSLConnectionSocketFactory(sslContext, NoopHostnameVerifier.INSTANCE)
+def client = HttpClients.custom().setSSLSocketFactory(csf).build()
+
+// ====== Checagem de auth ======
+def token    = vars.get("TOKEN") ?: ""
+def apiKey   = vars.get("apiKey") ?: ""
+def username = vars.get("username") ?: ""
+
+if (!token || !apiKey || !username) {
+    SampleResult.setSuccessful(false)
+    SampleResult.setResponseCode("500")
+    SampleResult.setResponseMessage("Variáveis de autenticação ausentes: TOKEN/apiKey/username")
+    log.error("[ConsultaCartaoVirtualMobile/APOS] Variáveis ausentes =&gt; TOKEN? ${!!token} | apiKey? ${!!apiKey} | username? ${!!username}")
+    return
+}
+
+// ====== Cria requisição GET com body ======
+def request = new HttpGetWithEntity(url)
+request.setHeader("Content-Type", "application/json")
+request.setHeader("Authorization", "JWT " + token)
+request.setHeader("apiKey", apiKey)
+request.setHeader("username", username)
+request.setEntity(new StringEntity(body, "UTF-8"))
+
+// ====== Executa ======
+log.info("&gt;&gt; [ConsultaCartaoVirtualMobile/APOS] URL:  " + url)
+log.info("&gt;&gt; [ConsultaCartaoVirtualMobile/APOS] BODY: " + body)
+
+def response = null
+int statusCode = 0
+def responseBody = ""
+def responseMessage = ""
+boolean __exception = false
+
+try {
+    SampleResult.sampleStart()
+    response = client.execute(request)
+
+    statusCode = response.getStatusLine().getStatusCode()
+    responseMessage = response.getStatusLine().getReasonPhrase()
+    responseBody = response.getEntity() ? EntityUtils.toString(response.getEntity(), "UTF-8") : ""
+
+    // Preenche SampleResult com o retorno da API
+    SampleResult.setResponseData(responseBody, "UTF-8")
+    SampleResult.setResponseCode(String.valueOf(statusCode))
+    SampleResult.setResponseMessage(responseMessage)
+
+    // Guarda o estado do cartao APOS a compra
+    vars.put("ESTADO_CARTAO_APOS_COMPRA", responseBody)
+
+} catch (Exception ex) {
+    __exception = true
+    log.error("Erro na requisição GET com body (APOS): " + ex)
+    SampleResult.setResponseData(ex.toString(), "UTF-8")
+    SampleResult.setSuccessful(false)
+    SampleResult.setResponseCode("500")
+    SampleResult.setResponseMessage(ex.getMessage())
+} finally {
+    SampleResult.sampleEnd()
+    if (response != null) response.close()
+    client.close()
+}
+
+// ====== Comparacao ANTES x APOS (JSON inteiro; ordem de listas preservada) ======
+if (!__exception) {
+    def antesStr = vars.get("ESTADO_CARTAO_ANTES_COMPRA")
+    def aposStr  = vars.get("ESTADO_CARTAO_APOS_COMPRA")
+
+    if (!antesStr) {
+        SampleResult.setSuccessful(false)
+        SampleResult.setResponseMessage("Sem estado ANTES para comparar.")
+        return
+    }
+    if (!aposStr) {
+        SampleResult.setSuccessful(false)
+        SampleResult.setResponseMessage("Sem estado APOS para comparar.")
+        return
+    }
+
+    def js = new JsonSlurper()
+    def A, B
+    try {
+        A = js.parseText(antesStr)
+        B = js.parseText(aposStr)
+    } catch (e) {
+        SampleResult.setSuccessful(false)
+        SampleResult.setResponseMessage("Falha ao parsear JSON: " + e.message)
+        return
+    }
+
+    // HTTP OK via SampleResult
+    def rcStr = SampleResult.getResponseCode() ?: "0"
+    int rc = 0; try { rc = Integer.parseInt(rcStr) } catch (ignored) {}
+    boolean httpOk = (rc &gt;= 200 &amp;&amp; rc &lt; 400)
+
+    // Comparação do objeto JSON inteiro (List compara com ordem; Map compara por conteúdo)
+    boolean mudou = (A != B)
+
+    // Sucesso somente se HTTP OK e JSON diferente
+    SampleResult.setSuccessful(httpOk &amp;&amp; mudou)
+    SampleResult.setResponseMessage(
+        !httpOk ? "HTTP ${rc} - Falha na consulta APOS; não foi possível comparar."
+                : (mudou ? "JSON alterado (ANTES != APOS)." : "JSON inalterado (ANTES == APOS).")
+    )
+
+    log.info("[Comparacao de Estados] httpOk=${httpOk} | mudou=${mudou} | HTTP=${rc}")
+}
+
+log.info("&lt;&lt; [ConsultaCartaoVirtualMobile/APOS] HTTP ${statusCode}: " + responseBody)
+</stringProp>
+          </JSR223Sampler>
+          <hashTree />
+          <HTTPSamplerProxy guiclass="HttpTestSampleGui" testclass="HTTPSamplerProxy" testname="07 - AbtServer - AtualizarCartaoVirtualMobile" enabled="true">
+            <stringProp name="HTTPSampler.path">${path_card_mobile}</stringProp>
+            <stringProp name="HTTPSampler.method">PUT</stringProp>
+            <boolProp name="HTTPSampler.postBodyRaw">true</boolProp>
+            <elementProp name="HTTPsampler.Arguments" elementType="Arguments">
+              <collectionProp name="Arguments.arguments">
+                <elementProp name="" elementType="HTTPArgument">
+                  <boolProp name="HTTPArgument.always_encode">false</boolProp>
+                  <stringProp name="Argument.value">{
+
+  "customerId": "${CUSTOMER_ID_VIRTUAL_FORMATADO}",
+
+  "usuarioSistemaId": 1000001596,
+
+  "cartaoId": ${CARTAO_ID},
+
+  "virtualCardInfo": "${VIRTUAL_CARD_INFO_VALUE_ANTES}"
+
+}</stringProp>
+                  <stringProp name="Argument.metadata">=</stringProp>
+                </elementProp>
+              </collectionProp>
+            </elementProp>
+          </HTTPSamplerProxy>
+          <hashTree>
+            <HeaderManager guiclass="HeaderPanel" testclass="HeaderManager" testname="Headers - AtualizarCartaoVirtualMobile" enabled="true">
+              <collectionProp name="HeaderManager.headers">
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Content-Type</stringProp>
+                  <stringProp name="Header.value">application/json</stringProp>
+                </elementProp>
+                <elementProp name="" elementType="Header">
+                  <stringProp name="Header.name">Authorization</stringProp>
+                  <stringProp name="Header.value">JWT ${TOKEN}</stringProp>
+                </elementProp>
+              </collectionProp>
+            </HeaderManager>
+            <hashTree />
+            <ResponseAssertion guiclass="AssertionGui" testclass="ResponseAssertion" testname="Assert HTTP 2xx (AtualizarCartaoVirtualMobile)" enabled="true">
+              <collectionProp name="Asserion.test_strings">
+                <stringProp name="49015874">2\d\d</stringProp>
+              </collectionProp>
+              <stringProp name="Assertion.test_field">Assertion.response_code</stringProp>
+              <intProp name="Assertion.test_type">1</intProp>
+              <stringProp name="Assertion.custom_message" />
+              <boolProp name="Assertion.assume_success">false</boolProp>
+            </ResponseAssertion>
+            <hashTree />
+            <JSR223PostProcessor guiclass="TestBeanGUI" testclass="JSR223PostProcessor" testname="Save Response Body (RESP_07_JSON)" enabled="true">
+              <stringProp name="filename" />
+              <stringProp name="parameters" />
+              <stringProp name="script">vars.put('RESP_07_JSON', prev.getResponseDataAsString() ?: '')</stringProp>
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PostProcessor>
+            <hashTree />
+            <JSR223PreProcessor guiclass="TestBeanGUI" testclass="JSR223PreProcessor" testname="Preparar Request body vars (07)" enabled="true">
+              <stringProp name="filename" />
+              <stringProp name="parameters" />
+              <stringProp name="script">import groovy.json.JsonSlurper
+
+// ---------- customerId (mesma regra do projeto) ----------
+def cid = (vars.get('CUSTOMER_ID') ?: vars.get('UUID_R') ?: '').trim()
+// fallback APENAS se não houver CUSTOMER_ID nem UUID_R: deriva do UUIDV4 sem enviar integral
+if (!cid) {
+    def v4 = (vars.get('UUIDV4') ?: '').replaceAll('-', '').toLowerCase()
+    cid = v4 ? v4.substring(0, Math.min(16, v4.length())) : ''
+}
+vars.put('CUSTOMER_ID_VIRTUAL_FORMATADO', cid)
+
+// ---------- virtualCardInfo: extrair apenas o VALOR ----------
+def raw = vars.get('ESTADO_CARTAO_ANTES_COMPRA') ?: ''
+def vci = raw
+try {
+    def obj = new JsonSlurper().parseText(raw)
+    vci = obj?.virtualCardInfo ?: obj?.data?.virtualCardInfo ?: obj?.payload?.virtualCardInfo ?: raw
+    if (vci instanceof Map || vci instanceof List) {
+        vci = (vci?.value ?: vci?."valor" ?: vci.toString())
+    }
+} catch (ignored) {
+    // se não for JSON, já considera o próprio valor
+}
+vars.put('VIRTUAL_CARD_INFO_VALUE_ANTES', vci?.toString() ?: '')
+
+// (opcional) log para conferência
+log.info("[07/Pre] customerId=${vars.get('CUSTOMER_ID_VIRTUAL_FORMATADO')} vci.len=${(vars.get('VIRTUAL_CARD_INFO_VALUE_ANTES') ?: '').size()}")
+</stringProp>
+              <stringProp name="scriptLanguage">groovy</stringProp>
+              <stringProp name="cacheKey">false</stringProp>
+            </JSR223PreProcessor>
+            <hashTree />
+          </hashTree>
+          <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="08 - JSR223 Sampler - ConsultaCartaoVirtualMobile (GET com body) (POS_ATUALIZAR)" enabled="true">
+            <stringProp name="scriptLanguage">groovy</stringProp>
+            <stringProp name="parameters">             </stringProp>
+            <stringProp name="filename" />
+            <stringProp name="cacheKey">true</stringProp>
+            <stringProp name="script">import org.apache.http.client.methods.*
+import org.apache.http.entity.StringEntity
+import org.apache.http.impl.client.HttpClients
+import org.apache.http.util.EntityUtils
+import org.apache.http.conn.ssl.NoopHostnameVerifier
+import org.apache.http.conn.ssl.SSLConnectionSocketFactory
+import org.apache.http.ssl.SSLContextBuilder
+import org.apache.http.ssl.TrustStrategy
+import groovy.json.JsonSlurper
+import java.net.URI
+
+// ====== Monta URL ======
+def baseProtocol = vars.get("base_protocol") ?: "https"
+def baseDomain   = vars.get("base_domain")   ?: "teste.empresa1.com.br"
+def basePort     = vars.get("base_port")     ?: "3030"
+def path         = vars.get("path_card_mobile") ?: "/abt/api/card/virtual/mobile"
+def url = "${baseProtocol}://${baseDomain}:${basePort}${path}"
+
+// ====== Monta corpo JSON ======
+def customerId       = vars.get("CUSTOMER_ID") ?: vars.get("UUID_R") ?: ""
+def cartaoId         = vars.get("CARTAO_ID") ?: ""
+def usuarioSistemaId = "1000001596"
+
+def body = """{
+  "customerId": "${customerId}",
+  "cartaoId": ${cartaoId},
+  "usuarioSistemaId": ${usuarioSistemaId}
+}"""
+
+// (Se CARTAO_ID puder ser string, troque a linha acima para: "cartaoId": "${cartaoId}")
+
+// ====== Classe auxiliar para GET com body ======
+class HttpGetWithEntity extends HttpEntityEnclosingRequestBase {
+    @Override String getMethod() { "GET" }
+    HttpGetWithEntity(String uri) { setURI(URI.create(uri)) }
+}
+
+// ====== Ignora SSL (para ambientes de teste) ======
+def sslContext = new SSLContextBuilder()
+        .loadTrustMaterial(null, { chain, authType -&gt; true } as TrustStrategy)
+        .build()
+def csf    = new SSLConnectionSocketFactory(sslContext, NoopHostnameVerifier.INSTANCE)
+def client = HttpClients.custom().setSSLSocketFactory(csf).build()
+
+// ====== Checagem de auth ======
+def token    = vars.get("TOKEN") ?: ""
+def apiKey   = vars.get("apiKey") ?: ""
+def username = vars.get("username") ?: ""
+
+if (!token || !apiKey || !username) {
+    SampleResult.setSuccessful(false)
+    SampleResult.setResponseCode("500")
+    SampleResult.setResponseMessage("Variáveis de autenticação ausentes: TOKEN/apiKey/username")
+    log.error("[ConsultaCartaoVirtualMobile/POS_ATUALIZAR] Variáveis ausentes =&gt; TOKEN? ${!!token} | apiKey? ${!!apiKey} | username? ${!!username}")
+    return
+}
+
+// ====== Cria requisição GET com body ======
+def request = new HttpGetWithEntity(url)
+request.setHeader("Content-Type", "application/json")
+request.setHeader("Authorization", "JWT " + token)
+request.setHeader("apiKey", apiKey)
+request.setHeader("username", username)
+request.setEntity(new StringEntity(body, "UTF-8"))
+
+// ====== Executa ======
+log.info("&gt;&gt; [ConsultaCartaoVirtualMobile/POS_ATUALIZAR] URL:  " + url)
+log.info("&gt;&gt; [ConsultaCartaoVirtualMobile/POS_ATUALIZAR] BODY: " + body)
+
+def response = null
+int statusCode = 0
+def responseBody = ""
+def responseMessage = ""
+boolean __exception = false
+
+try {
+    SampleResult.sampleStart()
+    response = client.execute(request)
+
+    statusCode = response.getStatusLine().getStatusCode()
+    responseMessage = response.getStatusLine().getReasonPhrase()
+    responseBody = response.getEntity() ? EntityUtils.toString(response.getEntity(), "UTF-8") : ""
+
+    // Preenche SampleResult com o retorno da API
+    SampleResult.setResponseData(responseBody, "UTF-8")
+    SampleResult.setResponseCode(String.valueOf(statusCode))
+    SampleResult.setResponseMessage(responseMessage)
+
+    // Guarda o estado do cartao APOS a compra
+    vars.put("ESTADO_CARTAO_APOS_COMPRA", responseBody)
+
+} catch (Exception ex) {
+    __exception = true
+    log.error("Erro na requisição GET com body (POS_ATUALIZAR): " + ex)
+    SampleResult.setResponseData(ex.toString(), "UTF-8")
+    SampleResult.setSuccessful(false)
+    SampleResult.setResponseCode("500")
+    SampleResult.setResponseMessage(ex.getMessage())
+} finally {
+    SampleResult.sampleEnd()
+    if (response != null) response.close()
+    client.close()
+}
+
+// ====== Comparacao ANTES x APOS (JSON inteiro; ordem de listas preservada) ======
+if (!__exception) {
+    def antesStr = vars.get("ESTADO_CARTAO_ANTES_COMPRA")
+    def aposStr  = vars.get("ESTADO_CARTAO_APOS_COMPRA")
+
+    if (!antesStr) {
+        SampleResult.setSuccessful(false)
+        SampleResult.setResponseMessage("Sem estado ANTES para comparar.")
+        return
+    }
+    if (!aposStr) {
+        SampleResult.setSuccessful(false)
+        SampleResult.setResponseMessage("Sem estado APOS para comparar.")
+        return
+    }
+
+    def js = new JsonSlurper()
+    def A, B
+    try {
+        A = js.parseText(antesStr)
+        B = js.parseText(aposStr)
+    } catch (e) {
+        SampleResult.setSuccessful(false)
+        SampleResult.setResponseMessage("Falha ao parsear JSON: " + e.message)
+        return
+    }
+
+    // HTTP OK via SampleResult
+    def rcStr = SampleResult.getResponseCode() ?: "0"
+    int rc = 0; try { rc = Integer.parseInt(rcStr) } catch (ignored) {}
+    boolean httpOk = (rc &gt;= 200 &amp;&amp; rc &lt; 400)
+
+    // Comparação do objeto JSON inteiro (List compara com ordem; Map compara por conteúdo)
+    boolean mudou = (A != B)
+
+    // Sucesso somente se HTTP OK e JSON diferente
+    SampleResult.setSuccessful(httpOk &amp;&amp; mudou)
+    SampleResult.setResponseMessage(
+        !httpOk ? "HTTP ${rc} - Falha na consulta APOS; não foi possível comparar."
+                : (mudou ? "JSON alterado (ANTES != APOS)." : "JSON inalterado (ANTES == APOS).")
+    )
+
+    log.info("[Comparacao de Estados] httpOk=${httpOk} | mudou=${mudou} | HTTP=${rc}")
+}
+
+log.info("&lt;&lt; [ConsultaCartaoVirtualMobile/POS_ATUALIZAR] HTTP ${statusCode}: " + responseBody)</stringProp>
+          </JSR223Sampler>
+          <hashTree />
+        </hashTree>
+        <JSR223Assertion guiclass="TestBeanGUI" testclass="JSR223Assertion" testname="Assert Erros → Detalhe no Dashboard" enabled="true">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters" />
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="filename" />
+          <stringProp name="script">// skip non-HTTP parents (e.g., Transaction Controller)
+def code0 = prev.getResponseCode() ?: ""
+boolean httpLike = (prev.getURL() != null) || (code0 ==~ /\d{3}/) || code0.startsWith('Non HTTP')
+if (!httpLike) return
+
+// JSR223 Assertion (Groovy) — Detalha TODOS os erros no Dashboard
+// Parâmetros
+int cut  = (props.get('err_snip','300') as int)
+def keys = (props.get('err_keys','message,error,detail,error_description,errors,violations,descricao,mensagem,title') as String)
+            .split(/\s*,\s*/).toList()
+
+def code = prev.getResponseCode() ?: ""           // pode ser "200" ou "Non HTTP response code: ..."
+def okByCode = code ==~ /(?s)2\d\d|3\d\d/         // trata 2xx/3xx como "ok" por código
+def isSuccess = prev.isSuccessful()               // inclui falhas por outras assertions
+
+// Dispara quando não for sucesso "de verdade"
+if (!isSuccess || !okByCode) {
+    String body = new String(prev.getResponseData() ?: new byte[0], prev.getDataEncodingWithDefault())
+    String detalhe = ""
+
+    // tenta extrair algo útil do JSON
+    try {
+        def parsed = new groovy.json.JsonSlurper().parseText(body)
+        if (parsed instanceof Map) {
+            // tenta keys conhecidas
+            for (k in keys) { if (parsed.containsKey(k)) { detalhe = String.valueOf(parsed[k]); break } }
+            // se tiver lista de erros, agrega
+            if (!detalhe &amp;&amp; parsed.errors instanceof Collection) {
+                detalhe = parsed.errors.collect{ it instanceof Map ? (it.message ?: it.detail ?: it.code ?: it.toString()) : it.toString() }
+                                      .findAll{ it }.join(" | ")
+            }
+            if (!detalhe &amp;&amp; parsed.violations instanceof Collection) {
+                detalhe = parsed.violations.collect{ it.message ?: it.propertyPath ?: it.toString() }
+                                           .findAll{ it }.join(" | ")
+            }
+        }
+    } catch(ignore){ /* não era JSON */ }
+
+    // fallback: recorte do body (sem quebras)
+    if (!detalhe) { detalhe = body.replaceAll(/[\r\n]+/,' ').take(cut) ?: (prev.getResponseMessage() ?: "") }
+
+    // Monte um "tipo de erro" legível
+    String tipo = okByCode ? "Assertion/Erro de aplicação" :
+                  (code ==~ /\d{3}/ ? "HTTP "+code : (code ?: "Erro não-HTTP"))
+
+    // Marque a amostra como falha e exponha detalhe no dashboard
+    prev.setResponseMessage(detalhe)
+    AssertionResult.setFailure(true)
+    AssertionResult.setFailureMessage("${tipo} – ${detalhe}")
+}</stringProp>
+        </JSR223Assertion>
+        <hashTree />
+      </hashTree>
+      <ResultCollector guiclass="ViewResultsFullVisualizer" testclass="ResultCollector" testname="View Results Tree" enabled="false">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>true</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>true</responseHeaders>
+            <requestHeaders>true</requestHeaders>
+            <responseDataOnError>true</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename">${__P(resultsFile,results.jtl)}</stringProp>
+      </ResultCollector>
+      <hashTree />
+      <ResultCollector guiclass="SummaryReport" testclass="ResultCollector" testname="Summary Report" enabled="false">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>false</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>true</assertions>
+            <subresults>false</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>true</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <idleTime>true</idleTime>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename">${__P(resultsFile,results.jtl)}</stringProp>
+      </ResultCollector>
+      <hashTree />
+      <ResultCollector guiclass="SimpleDataWriter" testclass="ResultCollector" testname="Simple Data Writer (CSV/JTL)" enabled="true">
+        <boolProp name="ResultCollector.error_logging">false</boolProp>
+        <objProp>
+          <name>saveConfig</name>
+          <value class="SampleSaveConfiguration">
+            <time>true</time>
+            <latency>true</latency>
+            <timestamp>true</timestamp>
+            <success>true</success>
+            <label>true</label>
+            <code>true</code>
+            <message>true</message>
+            <threadName>true</threadName>
+            <dataType>true</dataType>
+            <encoding>false</encoding>
+            <assertions>false</assertions>
+            <subresults>false</subresults>
+            <responseData>false</responseData>
+            <samplerData>false</samplerData>
+            <xml>false</xml>
+            <fieldNames>true</fieldNames>
+            <responseHeaders>false</responseHeaders>
+            <requestHeaders>false</requestHeaders>
+            <responseDataOnError>false</responseDataOnError>
+            <saveAssertionResultsFailureMessage>false</saveAssertionResultsFailureMessage>
+            <assertionsResultsToSave>0</assertionsResultsToSave>
+            <bytes>true</bytes>
+            <sentBytes>true</sentBytes>
+            <url>true</url>
+            <threadCounts>true</threadCounts>
+            <sampleCount>true</sampleCount>
+            <connectTime>true</connectTime>
+          </value>
+        </objProp>
+        <stringProp name="filename">${__P(resultsFile,results.jtl)}</stringProp>
+      </ResultCollector>
+      <hashTree />
+      <PostThreadGroup guiclass="PostThreadGroupGui" testclass="PostThreadGroup" testname="tearDown - Auto resumo_exec.csv" enabled="true">
+        <intProp name="ThreadGroup.num_threads">1</intProp>
+        <intProp name="ThreadGroup.ramp_time">1</intProp>
+        <boolProp name="ThreadGroup.same_user_on_next_iteration">true</boolProp>
+        <stringProp name="ThreadGroup.on_sample_error">continue</stringProp>
+        <elementProp name="ThreadGroup.main_controller" elementType="LoopController" guiclass="LoopControlPanel" testclass="LoopController" testname="Loop Controller">
+          <stringProp name="LoopController.loops">1</stringProp>
+          <boolProp name="LoopController.continue_forever">false</boolProp>
+        </elementProp>
+      </PostThreadGroup>
+      <hashTree>
+        <JSR223Sampler guiclass="TestBeanGUI" testclass="JSR223Sampler" testname="Generate resumo_exec.csv" enabled="true">
+          <stringProp name="scriptLanguage">groovy</stringProp>
+          <stringProp name="parameters" />
+          <stringProp name="cacheKey">true</stringProp>
+          <stringProp name="script">
+// Gera /results/resumo_exec.csv a partir de resultsFile (CSV com cabeçalho)
+import java.text.SimpleDateFormat
+def resultsFile = vars.get("resultsFile") ?: props.get("resultsFile") ?: "results/jmeter_results.csv"
+def results = new File(resultsFile)
+if (!results.exists()) { log.warn("Resultados não encontrados: " + resultsFile); return }
+def outDir = results.getParentFile(); if (outDir!=null &amp;&amp; !outDir.exists()) outDir.mkdirs()
+def resumo = new File(outDir, "resumo_exec.csv")
+
+// Lê CSV (com header)
+def header; def rows = []
+results.withReader("UTF-8") { br -&gt;
+  header = br.readLine(); if (header == null) return
+  def cols = header.split(",", -1)
+  def idx = { name -&gt; cols.findIndexOf { it == name } }
+  def iTs = idx("timeStamp"); def iElapsed = idx("elapsed"); def iLabel = idx("label"); def iSuccess = idx("success")
+  String line
+  while ((line = br.readLine()) != null) {
+    if (line.trim().isEmpty()) continue
+    def p = line.split(",", -1)
+    try { rows &lt;&lt; [ts:(p[iTs] as long), elapsed:(p[iElapsed] as long), label:p[iLabel], ok:p[iSuccess].toBoolean()] } catch (ex) { }
+  }
+}
+if (rows.isEmpty()) return
+def start = rows.min{ it.ts }.ts; def end = rows.max{ it.ts }.ts
+def dur = Math.max(1.0, (end-start)/1000.0)
+def byLabel = rows.groupBy{ it.label }
+def pct = { List&lt;Long&gt; data, double q -&gt;
+  if (data.isEmpty()) return 0L
+  def s = data.sort(); def idx = Math.ceil(q*s.size()) as int
+  return s[Math.max(0, Math.min(s.size()-1, idx-1))]
+}
+resumo.withWriter("UTF-8") { w -&gt;
+  w.println("transacao,amostras,erros_pct,avg_ms,p50_ms,p90_ms,p95_ms,p99_ms,tps")
+  byLabel.keySet().sort().each { lab -&gt;
+    def list = byLabel[lab]; def times = list.collect{ it.elapsed as long }
+    def n = list.size(); def fails = list.count{ !it.ok }
+    def avg = n ? (times.sum()/(double)n) : 0d
+    w.println(String.format("%s,%d,%.2f,%.1f,%d,%d,%d,%d,%.2f",
+      lab.replace(',','/'), n, n?fails*100.0/n:0.0, avg,
+      pct(times,0.50), pct(times,0.90), pct(times,0.95), pct(times,0.99),
+      n/dur))
+  }
+}
+log.info("Resumo executivo salvo em: " + resumo.getAbsolutePath())
+</stringProp>
+          <stringProp name="filename" />
+        </JSR223Sampler>
+        <hashTree />
+      </hashTree>
+    </hashTree>
+  </hashTree>
+</jmeterTestPlan>
